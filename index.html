@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alanya Virtual Academy - Vista en vivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /*
+            -----------------------------------------------------
+            Paleta de Colores
+            -----------------------------------------------------
+            - Azul Medianoche: #001f3f
+            - Dorado: #FFD700
+            - Blanco: #FFFFFF
+            - Gris Oscuro: #333333
+        */
+
+        /* -----------------------------------------------------
+           General y Estilos Base
+           ----------------------------------------------------- */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f4f4f4;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor centralizado */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Títulos y texto en general */
+        h1, h2, h3 {
+            color: #001f3f;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        /* Clases de botones reutilizables */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #001f3f;
+            color: #FFD700;
+        }
+
+        .btn-primary:hover {
+            background-color: #00162e;
+        }
+
+        .btn-gold {
+            background-color: #FFD700;
+            color: #001f3f;
+        }
+
+        .btn-gold:hover {
+            background-color: #e0b400;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Sección común */
+        .section {
+            padding: 5rem 0;
+        }
+
+        /* -----------------------------------------------------
+           Encabezado (Header)
+           ----------------------------------------------------- */
+
+        .main-header {
+            background-color: #001f3f;
+            color: #FFFFFF;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .main-header.scrolled {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            color: #FFD700;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .header-search-bar {
+            display: flex;
+            max-width: 400px;
+            flex-grow: 1;
+            background-color: #FFFFFF;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-search-bar input {
+            flex-grow: 1;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .header-search-bar button {
+            background-color: #FFD700;
+            color: #001f3f;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .header-search-bar button:hover {
+            background-color: #e0b400;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            border-color: #FFFFFF;
+            color: #FFFFFF;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .btn-login:hover {
+            background-color: #FFFFFF;
+            color: #001f3f;
+        }
+
+        .btn-signup {
+            background-color: #FFD700;
+            color: #001f3f;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .btn-signup:hover {
+            background-color: #e0b400;
+        }
+
+        /* Oculta la sección de búsqueda anterior */
+        .search-section {
+            display: none;
+        }
+
+        /* -----------------------------------------------------
+           Sección Principal (Hero Section)
+           ----------------------------------------------------- */
+
+        .hero-section {
+            background: url('https://picsum.photos/1920/1080?random=10') no-repeat center center/cover;
+            height: 70vh;
+            min-height: 450px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: #FFFFFF;
+            text-align: center;
+            margin-top: 86px;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 31, 63, 0.85);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+
+        /* -----------------------------------------------------
+           Sección de Plan Pro (Nueva)
+           ----------------------------------------------------- */
+        .pro-plan-section {
+            background-color: #001f3f;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        .pro-plan-section h2 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+        }
+        .pro-plan-section p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        .pro-benefits {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .pro-benefits li {
+            background-color: #1a3959;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+
+        /* -----------------------------------------------------
+           Sliders
+           ----------------------------------------------------- */
+        .courses-slider-section {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .slider-container {
+            position: relative;
+        }
+
+        .courses-slider, .testimonial-slider {
+            display: flex;
+            overflow-x: scroll;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .courses-slider:active, .testimonial-slider:active {
+            cursor: grabbing;
+        }
+
+        .courses-slider::-webkit-scrollbar, .testimonial-slider::-webkit-scrollbar {
+            display: none;
+        }
+        .courses-slider, .testimonial-slider {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .course-card-slider {
+            flex: 0 0 300px; /* Tamaño fijo de cada tarjeta */
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            scroll-snap-align: center;
+            position: relative;
+        }
+
+        .course-card-slider:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Etiqueta PRO para cursos de suscripción */
+        .course-card-slider .pro-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #FFD700;
+            color: #001f3f;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            z-index: 5;
+        }
+
+        .course-card-slider .course-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content-slider {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content-slider .course-category {
+            background-color: #FFD700;
+            color: #001f3f;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            align-self: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .card-content-slider h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* -----------------------------------------------------
+           Botones de navegación para sliders
+           ----------------------------------------------------- */
+
+        .slider-nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #001f3f;
+            color: #FFD700;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .slider-nav-button:hover {
+            background-color: #1a3959;
+            color: #FFFFFF;
+        }
+
+        .slider-nav-button.prev {
+            left: -20px;
+        }
+
+        .slider-nav-button.next {
+            right: -20px;
+        }
+
+        /* -----------------------------------------------------
+           Sección de Testimonios
+           ----------------------------------------------------- */
+
+        .testimonials-section {
+            background-color: #001f3f;
+            color: #FFFFFF;
+            padding: 5rem 0;
+        }
+
+        .testimonials-section h2 {
+            color: #FFD700;
+        }
+
+        .testimonial-card {
+            flex: 0 0 80%;
+            max-width: 800px;
+            background-color: #1a3959;
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            font-style: italic;
+            position: relative;
+            scroll-snap-align: center;
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            font-size: 6rem;
+            color: #FFD700;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-card cite {
+            font-style: normal;
+            font-weight: 600;
+            color: #FFFFFF;
+            display: block;
+            margin-top: 1rem;
+        }
+
+        /* -----------------------------------------------------
+           Sección de Llamada a la Acción final
+           ----------------------------------------------------- */
+
+        .cta-final-section {
+            background-color: #fff;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* -----------------------------------------------------
+           Pie de Página (Footer)
+           ----------------------------------------------------- */
+
+        .main-footer {
+            background-color: #001f3f;
+            color: #FFFFFF;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .main-footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .main-footer p {
+            margin: 0;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #FFFFFF;
+        }
+
+        /* -----------------------------------------------------
+           Modales de Autenticación
+           ----------------------------------------------------- */
+
+        .modal {
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-content input {
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .modal-content .btn {
+            width: 100%;
+            padding: 0.8rem;
+        }
+
+        .modal-content p {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+
+        /* -----------------------------------------------------
+           Diseño Responsivo
+           ----------------------------------------------------- */
+
+        @media (max-width: 992px) {
+            .main-header .container {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            .nav-list {
+                display: none;
+            }
+            .header-search-bar {
+                order: 2;
+                width: 100%;
+                max-width: none;
+            }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .main-footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .testimonial-card {
+                flex-basis: 90%;
+            }
+            .slider-nav-button {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: auto;
+                min-height: 400px;
+                text-align: center;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .header-search-bar {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            .header-search-bar input {
+                border-radius: 10px 10px 0 0;
+            }
+            .header-search-bar button {
+                border-radius: 0 0 10px 10px;
+            }
+            .testimonial-card {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado (Header) -->
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Alanya Virtual Academy</a>
+            
+            <div class="header-search-bar">
+                <input type="text" placeholder="¿Qué quieres aprender hoy?">
+                <button class="search-btn">Buscar</button>
+            </div>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-login" data-modal-target="#login-modal">Iniciar Sesión</button>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Sección Principal (Hero Section) -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Aprende las habilidades del futuro</h1>
+                    <p>Accede a cursos de alta calidad en tecnologías de vanguardia.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Plan Pro -->
+        <section id="pro-plan" class="pro-plan-section section">
+            <div class="container">
+                <h2>Lleva tu carrera al siguiente nivel con el Plan Pro</h2>
+                <p>Accede de forma ilimitada a todos nuestros cursos, certificados exclusivos y mentoría personalizada por un precio increíble.</p>
+                <ul class="pro-benefits">
+                    <li>Acceso Ilimitado</li>
+                    <li>Certificados Profesionales</li>
+                    <li>Proyectos Prácticos</li>
+                    <li>Soporte de Expertos</li>
+                </ul>
+                <a href="#" class="btn btn-gold">Suscríbete al Plan Pro</a>
+            </div>
+        </section>
+
+
+        <!-- Slider de Cursos -->
+        <section class="courses-slider-section section">
+            <div class="container">
+                <h2>Explora nuestros cursos populares</h2>
+                <div class="slider-container">
+                    <button class="slider-nav-button prev" data-slider-target="courses-slider">&lt;</button>
+                    <div class="courses-slider" id="courses-slider">
+                        <!-- Tarjeta de curso 1 (PRO) -->
+                        <div class="course-card-slider">
+                            <span class="pro-badge">PRO</span>
+                            <img src="https://picsum.photos/400/250?random=11" alt="Curso de Ciberseguridad" class="course-image">
+                            <div class="card-content-slider">
+                                <span class="course-category">Ciberseguridad</span>
+                                <h3>Ciberseguridad y Seguridad Digital</h3>
+                                <a href="#" class="btn btn-small btn-gold">Ver Detalles</a>
+                            </div>
+                        </div>
+                        <!-- Tarjeta de curso 2 (PRO) -->
+                        <div class="course-card-slider">
+                            <span class="pro-badge">PRO</span>
+                            <img src="https://picsum.photos/400/250?random=12" alt="Master en Marketing Digital" class="course-image">
+                            <div class="card-content-slider">
+                                <span class="course-category">Marketing Digital</span>
+                                <h3>Master en Marketing Digital</h3>
+                                <a href="#" class="btn btn-small btn-gold">Ver Detalles</a>
+                            </div>
+                        </div>
+                        <!-- Tarjeta de curso 3 -->
+                        <div class="course-card-slider">
+                            <img src="https://picsum.photos/400/250?random=13" alt="Curso de Data Science" class="course-image">
+                            <div class="card-content-slider">
+                                <span class="course-category">Ciencia de Datos</span>
+                                <h3>Fundamentos de Data Science</h3>
+                                <a href="#" class="btn btn-small btn-gold">Ver Detalles</a>
+                            </div>
+                        </div>
+                        <!-- Tarjeta de curso 4 (PRO) -->
+                        <div class="course-card-slider">
+                            <span class="pro-badge">PRO</span>
+                            <img src="https://picsum.photos/400/250?random=14" alt="Curso de Machine Learning" class="course-image">
+                            <div class="card-content-slider">
+                                <span class="course-category">Inteligencia Artificial</span>
+                                <h3>Introducción al Machine Learning</h3>
+                                <a href="#" class="btn btn-small btn-gold">Ver Detalles</a>
+                            </div>
+                        </div>
+                        <!-- Tarjeta de curso 5 -->
+                        <div class="course-card-slider">
+                            <img src="https://picsum.photos/400/250?random=15" alt="Curso de Cloud Computing" class="course-image">
+                            <div class="card-content-slider">
+                                <span class="course-category">Cloud Computing</span>
+                                <h3>AWS Cloud Practitioner</h3>
+                                <a href="#" class="btn btn-small btn-gold">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider-nav-button prev" data-slider-target="courses-slider">&lt;</button>
+                    <button class="slider-nav-button next" data-slider-target="courses-slider">&gt;</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Testimonios -->
+        <section id="testimonials" class="testimonials-section section">
+            <div class="container">
+                <h2>Historias de éxito de nuestros estudiantes</h2>
+                <div class="slider-container">
+                    <button class="slider-nav-button prev" data-slider-target="testimonial-slider">&lt;</button>
+                    <div class="testimonial-slider" id="testimonial-slider">
+                        <div class="testimonial-card">
+                            <blockquote>"Gracias a Alanya Virtual Academy, conseguí mi primer trabajo como desarrollador web en solo 6 meses. La plataforma es intuitiva y los instructores, excepcionales."</blockquote>
+                            <cite>- Laura Gómez, Desarrolladora Junior</cite>
+                        </div>
+                        <!-- Testimonio 2 -->
+                        <div class="testimonial-card">
+                            <blockquote>"El Master en Marketing Digital me dio las herramientas que necesitaba para escalar mi negocio online. ¡Totalmente recomendado!"</blockquote>
+                            <cite>- Carlos Rivera, Emprendedor</cite>
+                        </div>
+                        <!-- Testimonio 3 -->
+                        <div class="testimonial-card">
+                            <blockquote>"El curso de Ciberseguridad me abrió las puertas a un nuevo campo laboral. La calidad del contenido es superior."</blockquote>
+                            <cite>- Sofía Vargas, Analista de Seguridad</cite>
+                        </div>
+                        <!-- Testimonio 4 -->
+                        <div class="testimonial-card">
+                            <blockquote>"La flexibilidad de los cursos me permitió aprender a mi ritmo mientras trabajaba. Una experiencia fantástica."</blockquote>
+                            <cite>- Miguel Torres, Gerente de Proyectos</cite>
+                        </div>
+                    </div>
+                    <button class="slider-nav-button next" data-slider-target="testimonial-slider">&gt;</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Llamada a la Acción final -->
+        <section class="cta-final-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Desbloquea tu potencial. Obtén el Plan Pro.</h2>
+                    <p>Accede de forma ilimitada a todos nuestros cursos premium y certificaciones para potenciar tu futuro profesional.</p>
+                    <a href="#pro-plan" class="btn btn-gold">Ver Plan Pro</a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Pie de Página (Footer) -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Alanya Virtual Academy. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Modales de Autenticación (se activan con JS) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Iniciar Sesión</h3>
+            <form action="#">
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="btn btn-gold">Entrar</button>
+            </form>
+            <p>¿No tienes cuenta? <a href="#" data-action="switch-to-signup">Regístrate</a></p>
+        </div>
+    </div>
+
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Crear Cuenta</h3>
+            <form action="#">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Crear contraseña" required>
+                <button type="submit" class="btn btn-gold">Crear Cuenta</button>
+            </form>
+            <p>¿Ya tienes una cuenta? <a href="#" data-action="switch-to-login">Inicia Sesión</a></p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Lógica para el header con scroll
+            const header = document.querySelector('.main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Lógica para los modales
+            const loginModal = document.getElementById('login-modal');
+            const signupModal = document.getElementById('signup-modal');
+            const closeButtons = document.querySelectorAll('.close-btn');
+            const authButtons = document.querySelectorAll('[data-modal-target]');
+
+            // Abrir modal
+            authButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const targetId = event.target.dataset.modalTarget;
+                    const targetModal = document.querySelector(targetId);
+                    if (targetModal) {
+                        targetModal.classList.add('active');
+                    }
+                });
+            });
+
+            // Cerrar modal
+            closeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const parentModal = button.closest('.modal');
+                    if (parentModal) {
+                        parentModal.classList.remove('active');
+                    }
+                });
+            });
+
+            // Cerrar modal haciendo clic fuera de él
+            window.addEventListener('click', (event) => {
+                if (event.target === loginModal) {
+                    loginModal.classList.remove('active');
+                }
+                if (event.target === signupModal) {
+                    signupModal.classList.remove('active');
+                }
+            });
+            
+            // Alternar entre Log In y Sign Up
+            const switchToLogin = document.querySelector('[data-action="switch-to-login"]');
+            const switchToSignup = document.querySelector('[data-action="switch-to-signup"]');
+            
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    signupModal.classList.remove('active');
+                    loginModal.classList.add('active');
+                });
+            }
+            
+            if (switchToSignup) {
+                switchToSignup.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    loginModal.classList.remove('active');
+                    signupModal.classList.add('active');
+                });
+            }
+
+            // Lógica de los botones para los sliders
+            document.querySelectorAll('.slider-nav-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const sliderId = button.dataset.sliderTarget;
+                    const slider = document.getElementById(sliderId);
+                    const isNext = button.classList.contains('next');
+                    
+                    if (slider) {
+                        const scrollAmount = slider.clientWidth * (isNext ? 0.8 : -0.8); // Se desplaza un 80% del ancho del slider
+                        slider.scrollBy({
+                            left: scrollAmount,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
